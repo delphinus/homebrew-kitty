@@ -9,16 +9,12 @@ class Kitty < Formula
   url "https://github.com/kovidgoyal/kitty/releases/download/v0.51.1/kitty-0.51.1.tar.xz"
   sha256 "d10050949feed8bfa584eb28c2a458996aa6e96d9c6b199f8f03980e37c42312"
   license "GPL-3.0-only"
+  revision 1
 
   livecheck do
     url "https://github.com/kovidgoyal/kitty/releases/latest"
     strategy :header_match
     regex(%r{tag/v?(\d+(?:\.\d+)+)}i)
-  end
-
-  bottle do
-    root_url "https://github.com/delphinus/homebrew-kitty/releases/download/kitty-0.51.1"
-    sha256 cellar: :any, arm64_tahoe: "055adc0f4da018e4a9ba936b73a3e2ef800db33eacca739eb3ab1236cf873020"
   end
 
   depends_on "go" => :build
@@ -61,6 +57,14 @@ class Kitty < Formula
   patch do
     url "https://github.com/delphinus/kitty/commit/ead887c367f5c32bba7fc3bd132e4aab702d24ec.patch?full_index=1"
     sha256 "520b2c2a21b46e380d2fb02c510baeac1bdbc18b7930169c715b435991e54d86"
+  end
+
+  # launch --keep-focus raised kitty above the application in use when kitty
+  # did not have the focus. Fixed upstream after 0.51.1 (kovidgoyal/kitty#11127);
+  # this is a backport to 0.51.1. Drop it when bumping to a release that has it.
+  patch do
+    url "https://github.com/delphinus/kitty/commit/9b50c97f8921dec1429f8c7fb0e35a7ee7171575.patch?full_index=1"
+    sha256 "e2a74cce3259af2d491a9113ee45afeb7dc3f9cf7cf5060b65e7569a55fd3c13"
   end
 
   def install

@@ -23,6 +23,14 @@ Nerd Font を当てた等幅フォント (`Nerd Font` と `Nerd Font Mono`) は 
 
 **これは upstream の方針と衝突する類の変更ではなく、描画の正しさの修正**として上流に出すつもりのもの。マージされたらこの tap は畳む。
 
+### 本家で直ったものの移植
+
+本家の次のリリースを待たずに入れたい修正を、今のバージョン向けに移植して当てている。そのリリースに上げるときに外す (外し忘れても、パッチが当たらずに CI が落ちるので気付ける)。
+
+| パッチ | 内容 |
+|---|---|
+| [`9b50c97`](https://github.com/delphinus/kitty/commit/9b50c97f8921dec1429f8c7fb0e35a7ee7171575) | `launch --keep-focus` が、kitty にフォーカスが無いとき (別のアプリで作業しているとき) に kitty を前面に出す ([kovidgoyal/kitty#11127](https://github.com/kovidgoyal/kitty/issues/11127))。本家の [`fbbab8c`](https://github.com/kovidgoyal/kitty/commit/fbbab8c126) を 0.51.1 向けに移植した。0.51.1 には `set_active_window` の `force_os_window_switch` がまだ無いので、その部分は除いてある |
+
 ## 仕組み
 
 - 本家の release tarball (`kitty-X.Y.Z.tar.xz`) を取ってきて `patch` で 2 つのコミットを当てる。fork を rebase して追従する運用にはしていないので、**バージョン上げは formula の `url` と `sha256` の 2 行だけ**で済む。

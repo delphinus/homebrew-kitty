@@ -17,6 +17,11 @@ class Kitty < Formula
     regex(%r{tag/v?(\d+(?:\.\d+)+)}i)
   end
 
+  bottle do
+    root_url "https://github.com/delphinus/homebrew-kitty/releases/download/kitty-0.51.1"
+    sha256 cellar: :any, arm64_tahoe: "73858ce7c6c786310813ac27364b09621aeb4c1ac2b116f515ede874558e0071"
+  end
+
   depends_on "go" => :build
   depends_on "pkgconf" => :build
   depends_on "simde" => :build
